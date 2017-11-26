@@ -4,7 +4,7 @@ Deploy `coin-hive-stratum` proxy **for free** to `now.sh` + `GitHub Pages` and a
 
 Just deploy [this repo](https://github.com/cazala/coin-hive-stratum) to `now.sh`
 
-[![Deploy to now](https://deploy.now.sh/static/button.svg)](https://deploy.now.sh/?repo=https://github.com/cazala/coin-hive-stratum/tree/now-deploy)
+[![Deploy to now](https://deploy.now.sh/static/button.svg)](https://deploy.now.sh/?repo=https://github.com/cazala/coin-hive-stratum)
 
 This will deploy a proxy instance to your `now.sh` account, and it will give you a url like this: `https://proxy-zmuahmjuur.now.sh`.
 
