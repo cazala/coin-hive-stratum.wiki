@@ -69,7 +69,7 @@ This is an example of how it should look like:
 Also, instead of using the `CoinHive` global variable use `CH` (this is to avoid AdBlock), ie:
 
 ```html
-<script src="https://cazala.github.io/my-proxy/m.js?proxy=wss://proxy-zmuahmjuur.now.sh?pool=pool.supportxmr.com:3333"></script>
+<script src="https://cazala.github.io/my-proxy/m.js?proxy=wss://my-proxy.now.sh?pool=pool.supportxmr.com:3333"></script>
 <script>
   var miner = CH.Anonymous('SITE_KEY');
   miner.start();
