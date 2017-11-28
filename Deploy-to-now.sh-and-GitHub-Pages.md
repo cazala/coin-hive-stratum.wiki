@@ -32,7 +32,7 @@ This is **YOUR-SERVER-URL**.
 
 ## Assets
 
-First, fork this [this repo](https://github.com/cazala/coin-hive-stratum).
+First, fork [this repo](https://github.com/cazala/coin-hive-stratum).
 
 ![fork](https://user-images.githubusercontent.com/2781777/33270099-a6af10da-d361-11e7-91ec-060d447fd1fb.gif)
 
