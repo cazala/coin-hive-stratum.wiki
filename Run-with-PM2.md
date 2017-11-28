@@ -11,10 +11,23 @@ npm i -g pm2 coin-hive-stratum
 Then, create a `proxy.js` file:
 
 ```js
-const Proxy = require("./build");
+const Proxy = require("coin-hive-stratum");
 const proxy = new Proxy({
   host: "pool.supportxmr.com",
   port: 3333
+});
+proxy.listen(8892);
+```
+
+If you want to access your proxy via `wss://` you will need to pass a private key and certificate files:
+
+```js
+const Proxy = require("coin-hive-stratum");
+const proxy = new Proxy({
+  host: "pool.supportxmr.com",
+  port: 3333,
+  key: require("fs").readFileSync("./server.key"),
+  cert: require("fs").readFileSync("./server.crt")
 });
 proxy.listen(8892);
 ```
