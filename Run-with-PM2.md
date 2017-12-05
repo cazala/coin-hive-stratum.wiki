@@ -19,15 +19,23 @@ const proxy = new Proxy({
 proxy.listen(8892);
 ```
 
-If you want to access your proxy via `wss://` you will need to pass a private key and certificate files:
+If you want to access your proxy via `wss://` you will need to pass a private key and certificate files.
+
+You can use [Certbot](https://certbot.eff.org/) to generate the certificates:
+
+```
+certbot certonly --manual -d youdomain.com
+```
+
+Follow the steps and then just use those certificates in your proxy:
 
 ```js
 const Proxy = require("coin-hive-stratum");
 const proxy = new Proxy({
   host: "pool.supportxmr.com",
   port: 3333,
-  key: require("fs").readFileSync("./server.key"),
-  cert: require("fs").readFileSync("./server.crt")
+  key: require("fs").readFileSync("/etc/letsencrypt/live/yourdomain.com/privkey.pem"),
+  cert: require("fs").readFileSync("/etc/letsencrypt/live/yourdomain.com/fullchain.pem")
 });
 proxy.listen(8892);
 ```
