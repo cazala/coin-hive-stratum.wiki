@@ -1,3 +1,6 @@
+Guides
+===
+
 * Deploy this proxy for free to `now.sh` + GitHub Pages and avoid AdBlock.
   [Learn More](https://github.com/cazala/coin-hive-stratum/wiki/Deploy-to-now.sh-and-GitHub-Pages)
 
