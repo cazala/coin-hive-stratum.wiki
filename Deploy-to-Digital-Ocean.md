@@ -100,18 +100,24 @@ For example:
 </script>
 ```
 
-Custom Domain and SSL
+Custom Domain or Subdomain and SSL
 ===
 
 Probably you will want to access your proxy from a domain instead of an IP, and be able to use `wss://`
 
-In order to do this you will have to buy a domain if you don't have one ([GoDaddy](https://www.godaddy.com/), [NameCheap](https://www.namecheap.com/), or other will work), and follow this guides:
+In order to do this you will have to buy a domain if you don't have one ([GoDaddy](https://www.godaddy.com/), [NameCheap](https://www.namecheap.com/), or other will work), and follow this guide:
 
 * [Point your Nameservers to DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-point-to-digitalocean-nameservers-from-common-domain-registrars)
 
+If you already have a domain setup with cloudflare and you want to use your proxy under a subdomain, follow this guide: 
+
+* [Cloudflare pointing subdomains to different droplets](https://www.digitalocean.com/community/questions/cloudflare-pointing-subdomains-to-a-different-droplets)
+
+To generate your SSL certificates for your domain or subdomain follow this guide:
+
 * [Use Certbot to retrieve Let's Encrypt SSL certificates](https://www.digitalocean.com/community/tutorials/how-to-use-certbot-standalone-mode-to-retrieve-let-s-encrypt-ssl-certificates)
 
-After you have your domain setup and your SSL certificats, just edit the file `proxy_secure.js` and add your domain in the line `const domain = "yourdomain.com"`:
+After you have your domain or subdomain setup and your SSL certificates, just edit the file `proxy_secure.js` and add your domain in the line `const domain = "yourdomain.com"`:
 
 ```
 vi proxy_secure.js
