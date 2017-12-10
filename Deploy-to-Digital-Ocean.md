@@ -113,6 +113,12 @@ In order to do this you will have to buy a domain if you don't have one ([GoDadd
 
 After you have your domain setup and your SSL certificats, just edit the file `proxy_secure.js` and add your domain in the line `const domain = "yourdomain.com"`:
 
+```
+vi proxy_secure.js
+```
+
+It should look like this:
+
 ```js
 const Proxy = require("coin-hive-stratum");
 const domain = "yourdomain.com"
