@@ -7,7 +7,7 @@ Account
 
 Create an account at [DigitalOcean](https://digitalocean.com).
 
-If you have an student email (ending with `.edu`) you can get $50 on DigitalOcean credit **for free** with a [GitHub Student Pack](https://education.github.com/pack).
+If you have a student email (ending with `.edu`) you can get $50 on DigitalOcean credit **for free** with a [GitHub Student Pack](https://education.github.com/pack).
 
 Droplet
 ===
