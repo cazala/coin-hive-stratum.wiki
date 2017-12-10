@@ -12,7 +12,7 @@ If you have an student email (ending with `.edu`) you can get $50 on DigitalOcea
 Droplet
 ===
 
-After logging in, go to [your droplets](https://cloud.digitalocean.com/droplets) and create a droplet:
+After logging in, go to [your droplets](https://cloud.digitalocean.com/droplets) and create a new one:
 
 <img width="862" alt="screen shot 2017-12-09 at 10 10 45 pm" src="https://user-images.githubusercontent.com/2781777/33801081-01a9a1d2-dd2e-11e7-9929-abe4c4040f6b.png">
 
