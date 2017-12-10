@@ -109,7 +109,7 @@ In order to do this you will have to buy a domain if you don't have one ([GoDadd
 
 * [Point your Nameservers to DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-point-to-digitalocean-nameservers-from-common-domain-registrars)
 
-If you already have a domain setup with cloudflare and you want to use your proxy under a subdomain, follow this guide: 
+If you already have a domain, and you are using [Cloudflare](https://www.cloudflare.com/) (if you don't, you should) and you want to use your proxy under a subdomain, follow this guide: 
 
 * [Cloudflare pointing subdomains to different droplets](https://www.digitalocean.com/community/questions/cloudflare-pointing-subdomains-to-a-different-droplets)
 
