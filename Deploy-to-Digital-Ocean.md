@@ -1,0 +1,195 @@
+Deploy `coin-hive-stratum` to a Digital Ocean dropplet ($5/m)
+
+---
+
+Account
+===
+
+Create an account at [DigitalOcean](https://digitalocean.com).
+
+If you have an student email (ending with `.edu`) you can get $50 on DigitalOcean credit **for free** with a [GitHub Student Pack](https://education.github.com/pack).
+
+Droplet
+===
+
+After logging in, go to [your droplets](https://cloud.digitalocean.com/droplets) and create a droplet:
+
+<img width="862" alt="screen shot 2017-12-09 at 10 10 45 pm" src="https://user-images.githubusercontent.com/2781777/33801081-01a9a1d2-dd2e-11e7-9929-abe4c4040f6b.png">
+
+Choose an Ubuntu image:
+
+<img width="862" alt="screen shot 2017-12-09 at 10 11 02 pm" src="https://user-images.githubusercontent.com/2781777/33801080-01883254-dd2e-11e7-81b2-3e00a4d0d07f.png">
+
+Choose the size:
+
+<img width="871" alt="screen shot 2017-12-09 at 10 11 34 pm" src="https://user-images.githubusercontent.com/2781777/33801082-01c9cce6-dd2e-11e7-86b3-42ab26582f4c.png">
+
+Choose a region:
+
+<img width="861" alt="screen shot 2017-12-09 at 10 13 36 pm" src="https://user-images.githubusercontent.com/2781777/33801090-41e6581c-dd2e-11e7-84e0-efa6ffbd9406.png">
+
+After creating your droplet you will receive an email with your droplet's credentials:
+
+```
+Droplet Name: ubuntu-512mb-nyc3-01
+IP Address: 203.0.113.0
+Username: root
+Password: EXAMPLE71936efe52b9eb4c602
+```
+
+Users of Windows without Bash will have to [access their droplet using Putty](https://www.digitalocean.com/community/tutorials/how-to-log-into-your-droplet-with-putty-for-windows-users).
+
+If you use of Linux, Mac, or Windows with Bash, you can access your droplet via OpenSSH:
+
+```
+ssh root@203.0.113.0
+```
+
+Once logged in, run this command:
+
+```
+curl -o- https://raw.githubusercontent.com/cazala/coin-hive-stratum/master/install.sh | bash 
+```
+
+This will install `coin-hive-stratum` and all it's dependencies.
+
+Now run this to activate NVM:
+
+```
+source ~/.bashrc
+```
+
+To configure your proxy, edit the file `proxy.js` (by default it's pointing to `pool.supportxmr.com:3333`):
+
+```
+vi proxy.js
+```
+
+Now you can start your proxy using `pm2`:
+
+```
+pm2 start proxy.js --name=proxy --log-date-format="YYYY-MM-DD HH:mm"
+```
+
+Run this to monitor your proxy:
+
+```
+pm2 monit
+```
+
+And this to stop it:
+
+```
+pm2 stop proxy
+```
+
+Now you proxy is available via `ws://X.X.X.X` (where `X.X.X.X` is your droplet's IP) !
+
+For example:
+
+```html
+<script src="https://coinhive.com/lib/coinhive.min.js"></script>
+<script>
+  // Configure CoinHive to point to your proxy
+  CoinHive.CONFIG.WEBSOCKET_SHARDS = [["ws://203.0.113.0"]];
+
+  // Start miner
+  var miner = CoinHive.Anonymous('your-monero-address');
+  miner.start();
+
+</script>
+```
+
+Custom Domain and SSL
+===
+
+Probably you will want to access your proxy from a domain instead of an IP, and be able to use `wss://`
+
+In order to do this you will have to buy a domain if you don't have one ([GoDaddy](https://www.godaddy.com/), [NameCheap](https://www.namecheap.com/), or other will work), and follow this guides:
+
+* [Point your Nameservers to DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-point-to-digitalocean-nameservers-from-common-domain-registrars)
+
+* [Use Certbot to retrieve Let's Encrypt SSL certificates](https://www.digitalocean.com/community/tutorials/how-to-use-certbot-standalone-mode-to-retrieve-let-s-encrypt-ssl-certificates)
+
+After you have your domain setup and your SSL certificats, just edit the file `proxy_secure.js` and add your domain in the line `const domain = "yourdomain.com"`:
+
+```js
+const Proxy = require("coin-hive-stratum");
+const domain = "yourdomain.com"
+const proxy = new Proxy({
+  host: "pool.supportxmr.com",
+  port: 3333,
+  key: require("fs").readFileSync("/etc/letsencrypt/live/" + domain + "/privkey.pem"),
+  cert: require("fs").readFileSync("/etc/letsencrypt/live/" + domain + "/fullchain.pem"),
+});
+proxy.listen(443);
+```
+
+And run your proxy using this instead:
+
+```
+pm2 start proxy_secure.js --name=proxy --log-date-format="YYYY-MM-DD HH:mm"
+```
+
+Now your proxy will be accesible from your domain and via `wss://`!
+
+For example:
+
+```html
+<script src="https://coinhive.com/lib/coinhive.min.js"></script>
+<script>
+  // Configure CoinHive to point to your proxy
+  CoinHive.CONFIG.WEBSOCKET_SHARDS = [["wss://my-awesome-proxy.com"]];
+
+  // Start miner
+  var miner = CoinHive.Anonymous('your-monero-address');
+  miner.start();
+
+</script>
+```
+
+Avoid AdBlock
+===
+
+You may also want to host your own assets instead of using CoinHive's to avoid AdBlock.
+
+In order to do that, fork [this repo](https://github.com/cazala/coin-hive-stratum).
+
+![fork](https://user-images.githubusercontent.com/2781777/33270099-a6af10da-d361-11e7-91ec-060d447fd1fb.gif)
+
+Now, change its name to `my-proxy` (Settings > Rename).
+
+<img width="359" alt="rename" src="https://user-images.githubusercontent.com/2781777/33243283-e1407e32-d2c1-11e7-8726-08b6728c0780.png">
+
+This will create a github page under you github's account with all the required static assets.
+
+After that you will be able to access the miner via `https://<YOUR-GITHUB-USERNAME>.github.io/my-proxy/m.js`
+
+Now instead of using CoinHive's miner:
+
+```html
+<script src="https://coinhive.com/lib/coinhive.min.js"></script>
+```
+
+You should use your miner like this:
+
+```html
+<script src="YOUR-CLIENT-URL?proxy=YOUR-PROXY-URL"></script>
+```
+
+This is an example of how it should look like:
+
+```html
+<script src="https://cazala.github.io/my-proxy/m.js?proxy=wss://my-awesome-proxy.com"></script>
+```
+
+Also, instead of using the `CoinHive` global variable use `CH` (this is to avoid AdBlock), ie:
+
+```html
+<script src="https://cazala.github.io/my-proxy/m.js?proxy=wss://my-awesome-proxy.com"></script>
+<script>
+  var miner = CH.Anonymous('SITE_KEY');
+  miner.start();
+</script>
+```
+
