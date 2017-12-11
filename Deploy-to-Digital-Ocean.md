@@ -5,7 +5,7 @@ Deploy `coin-hive-stratum` to a Digital Ocean dropplet ($5/m)
 Account
 ===
 
-Create an account at [DigitalOcean](https://digitalocean.com).
+Create an account at [DigitalOcean](https://m.do.co/c/f0a21da7be52).
 
 If you have a student email (ending with `.edu`) you can get $50 on DigitalOcean credit **for free** with a [GitHub Student Pack](https://education.github.com/pack).
 
