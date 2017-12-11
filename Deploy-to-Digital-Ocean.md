@@ -7,9 +7,16 @@ Account
 
 Create an account at [DigitalOcean](https://m.do.co/c/f0a21da7be52).
 
-If you have a student email (ending with `.edu`) you can get $50 on DigitalOcean credit **for free** with a [GitHub Student Pack](https://education.github.com/pack).
+If you [sign up with this link](https://m.do.co/c/f0a21da7be52) you will get $10 on DigitalOcean credit **for free**.
 
-If you can't get a student account, you can still [sign up with this link](https://m.do.co/c/f0a21da7be52) and get $10 on DigitalOcean credit **for free**.
+You can also enter a promo code:
+
+* If you have a student email (ending with `.edu`) you can get **$50 on DigitalOcean credit for free** with a [GitHub Student Pack](https://education.github.com/pack).
+
+* If you don't have an student email, you can use the promo code `LOWENDBOX` to get $15 for free.
+
+* If the one above doesn't work, you can use `DROPLET10` and get $10 for free.
+
 
 Droplet
 ===
