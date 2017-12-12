@@ -13,7 +13,7 @@ You can also enter a promo code:
 
 * If you have a student email (ending with `.edu`) you can get **$50 on DigitalOcean credit for free** with a [GitHub Student Pack](https://education.github.com/pack).
 
-* If you don't have an student email, you can use the promo code `LOWENDBOX` to get $15 for free.
+* If you don't have a student email, you can use the promo code `LOWENDBOX` to get $15 for free.
 
 * If the one above doesn't work, you can use `DROPLET10` and get $10 for free.
 
