@@ -71,7 +71,7 @@ Also, instead of using the `CoinHive` global variable use `CH` (this is to avoid
 ```html
 <script src="https://cazala.github.io/my-proxy/m.js?proxy=wss://my-proxy.now.sh?pool=pool.supportxmr.com:3333"></script>
 <script>
-  var miner = CH.Anonymous('SITE_KEY');
+  var miner = CH.Anonymous('MONERO_WALLET_ADDRESS');
   miner.start();
 </script>
 ```
