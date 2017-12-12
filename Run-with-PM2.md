@@ -21,19 +21,22 @@ proxy.listen(8892);
 
 If you want to access your proxy via `wss://` you will need to pass a private key and certificate files.
 
-To generate your SSL certificates for your domain or subdomain follow this guide:
+To generate your SSL certificates for your domain or subdomain you can use [Certbot](https://certbot.eff.org/).
 
-* [Use Certbot to retrieve Let's Encrypt SSL certificates](https://www.digitalocean.com/community/tutorials/how-to-use-certbot-standalone-mode-to-retrieve-let-s-encrypt-ssl-certificates)
+Certbot will generate the SSL certificates under these paths (where `example.com` is your domain):
 
-Follow the steps and then just use those certificates in your proxy:
+* **key**: `/etc/letsencrypt/live/example.com/privkey.pem`
+* **cert**: `/etc/letsencrypt/live/example.com/fullchain.pem`
+
+So you can use them like this:
 
 ```js
 const Proxy = require("coin-hive-stratum");
 const proxy = new Proxy({
   host: "pool.supportxmr.com",
   port: 3333,
-  key: require("fs").readFileSync("/etc/letsencrypt/live/yourdomain.com/privkey.pem"),
-  cert: require("fs").readFileSync("/etc/letsencrypt/live/yourdomain.com/fullchain.pem")
+  key: require("fs").readFileSync("/etc/letsencrypt/live/example.com/privkey.pem"),
+  cert: require("fs").readFileSync("/etc/letsencrypt/live/example.com/fullchain.pem")
 });
 proxy.listen(8892);
 ```
