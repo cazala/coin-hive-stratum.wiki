@@ -21,11 +21,9 @@ proxy.listen(8892);
 
 If you want to access your proxy via `wss://` you will need to pass a private key and certificate files.
 
-You can use [Certbot](https://certbot.eff.org/) to generate the certificates:
+To generate your SSL certificates for your domain or subdomain follow this guide:
 
-```
-certbot certonly --manual -d youdomain.com
-```
+* [Use Certbot to retrieve Let's Encrypt SSL certificates](https://www.digitalocean.com/community/tutorials/how-to-use-certbot-standalone-mode-to-retrieve-let-s-encrypt-ssl-certificates)
 
 Follow the steps and then just use those certificates in your proxy:
 
