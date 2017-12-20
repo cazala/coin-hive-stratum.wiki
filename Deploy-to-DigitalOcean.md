@@ -1,4 +1,4 @@
-Deploy `coin-hive-stratum` to a Digital Ocean dropplet ($5/m)
+Deploy `coin-hive-stratum` to a DigitalOcean dropplet ($5/m)
 
 ---
 
