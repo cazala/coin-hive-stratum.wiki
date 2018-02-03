@@ -178,13 +178,25 @@ In order to do that, fork [this repo](https://github.com/cazala/coin-hive-stratu
 
 ![fork](https://user-images.githubusercontent.com/2781777/33270099-a6af10da-d361-11e7-91ec-060d447fd1fb.gif)
 
-Now, change its name to `my-proxy` (Settings > Rename).
+Now login to [Netlify](https://netlify.com) and follow this instruction:
 
-<img width="359" alt="rename" src="https://user-images.githubusercontent.com/2781777/33243283-e1407e32-d2c1-11e7-8726-08b6728c0780.png">
+* Click on `New site from Git`
 
-This will create a github page under you github's account with all the required static assets.
+* Connect to GitHub
 
-After that you will be able to access the miner via `https://<YOUR-GITHUB-USERNAME>.github.io/my-proxy/m.js`
+* Select the repo you just forked: `coin-hive-stratum`
+
+* Select the branch `assets`
+
+* Deploy!
+
+![netlify](https://user-images.githubusercontent.com/2781777/35771013-d48570c0-0904-11e8-85e4-779c6b6ee250.gif)
+
+This will give you a url like this:
+
+```
+https://frosty-shockley-c3792a.netlify.com
+```
 
 Now instead of using CoinHive's miner:
 
@@ -195,22 +207,21 @@ Now instead of using CoinHive's miner:
 You should use your miner like this:
 
 ```html
-<script src="YOUR-CLIENT-URL?proxy=YOUR-PROXY-URL"></script>
+<script src="https://frosty-shockley-c3792a.netlify.com/m.js?proxy=YOUR-PROXY-URL"></script>
 ```
 
 This is an example of how it should look like:
 
 ```html
-<script src="https://cazala.github.io/my-proxy/m.js?proxy=wss://my-awesome-proxy.com"></script>
+<script src="frosty-shockley-c3792a.netlify.com/m.js?proxy=wss://my-awesome-proxy.com"></script>
 ```
 
-Also, instead of using the `CoinHive` global variable use `CH` (this is to avoid AdBlock), ie:
+Also, instead of using the CoinHive global variable use CH (this is to avoid AdBlock), ie:
 
 ```html
-<script src="https://cazala.github.io/my-proxy/m.js?proxy=wss://my-awesome-proxy.com"></script>
+<script src="frosty-shockley-c3792a.netlify.com/m.js?proxy=wss://my-awesome-proxy.com"></script>
 <script>
   var miner = CH.Anonymous('MONERO_WALLET_ADDRESS');
   miner.start();
 </script>
 ```
-
