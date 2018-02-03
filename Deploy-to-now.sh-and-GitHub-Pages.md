@@ -1,0 +1,1 @@
+DEPRECATED: Use [this guide](https://github.com/cazala/coin-hive-stratum/wiki/Deploy-to-DigitalOcean) instead.
